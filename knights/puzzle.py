@@ -11,22 +11,40 @@ CKnave = Symbol("C is a Knave")
 
 # Puzzle 0
 # A says "I am both a knight and a knave."
+# if AKnife => AKnave <=> !AKnight OR AKnave
 knowledge0 = And(
-    # TODO
+    Or(AKnight,AKnave),
+    Or(BKnight,BKnave),
+    Or(CKnight, CKnave),
+
+    Or(Not(AKnight),AKnave)
 )
 
 # Puzzle 1
 # A says "We are both knaves."
 # B says nothing.
+# if AKnight => AKnave <=> !AKnight OR AKnave
 knowledge1 = And(
-    # TODO
+    Or(AKnight,AKnave),
+    Or(BKnight,BKnave),
+    Or(CKnight,CKnave),
+
+    Or(Not(AKnight),AKnave)
 )
 
 # Puzzle 2
 # A says "We are the same kind."
 # B says "We are of different kinds."
+
+# if AKnight => BKnight <=> !AKnight OR BKnight
+# if BKnight => AKnave <=> !BKnight OR AKnave
 knowledge2 = And(
-    # TODO
+    Or(AKnight,AKnave),
+    Or(BKnight,BKnave),
+    Or(CKnight,CKnave),
+
+    Or(Not(AKnight), BKnight),
+    Or(Not(BKnight), AKnave)
 )
 
 # Puzzle 3
@@ -34,8 +52,29 @@ knowledge2 = And(
 # B says "A said 'I am a knave'."
 # B says "C is a knave."
 # C says "A is a knight."
+
+#BKnight => A said 'I am a knave'
+#BKnight => (AKnight => AKnave) <=> !BKnight OR (!AKnight OR AKnave)
+#BKnave => (AKnight => AKnight) <=> !BKnave OR (!AKnight OR AKnight)
+
+#BKnight => CKnave <=> !BKnight OR CKnave
+#BKnave => CKnight <=> !BKnave OR CKnight
+
+#CKnight => AKnight <=> !CKnight OR AKnight
 knowledge3 = And(
-    # TODO
+    Or(AKnight,AKnave),
+    Or(BKnight,BKnave),
+    Or(CKnight,CKnave),
+
+    Or(Not(BKnight), Or(Not(AKnight), AKnave)),
+    Not(BKnave),
+
+    Or(Not(BKnight), CKnave),
+    Or(Not(BKnave), CKnight),
+
+    Or(Not(BKnave), CKnight),
+    Or(Not(CKnight), AKnight),
+    Or(Not(CKnave), AKnave)
 )
 
 
